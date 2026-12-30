@@ -6,25 +6,25 @@ import strengthImg from "../assets/facilities/strength.jpg";
 
 const facilities = [
   {
-    title: "Strength Training Area",
+    title: "Strength",
     description:
       "A fully equipped space for strength training, muscle building, and power development.",
     image: strengthImg,
   },
   {
-    title: "Cardio Area",
+    title: "Cardio",
     description:
       "Stay active and improve your endurance with modern cardio equipment.",
     image: cardioImg,
   },
   {
-    title: "Functional Training Area",
+    title: "Functional",
     description:
       "An open space for functional workouts, HIIT, mobility, and bodyweight exercises.",
     image: functionalImg,
   },
   {
-    title: "Recovery Area",
+    title: "Recovery",
     description:
       "A comfortable space to stretch, cool down, and recover after your workout.",
     image: recoveryImg,
@@ -33,22 +33,12 @@ const facilities = [
 
 function Facilities() {
   return (
-    <section id="facilities">
-      <div>
-        <p>OUR FACILITIES</p>
-
-        <h2>Everything You Need to Train Better</h2>
-
-        <p>
-          From strength training to recovery, our facilities are designed to
-          help you reach your fitness goals.
-        </p>
-      </div>
-
-      <div>
+    <section id="facilities" className="block">
+      <h2>Training facilities</h2>
+      <div className="areas">
         {facilities.map((facility) => (
           <article key={facility.title}>
-            <img src={facility.image} alt={facility.title} />
+            <img loading="lazy" src={facility.image} alt={facility.title} />
 
             <div>
               <h3>{facility.title}</h3>
