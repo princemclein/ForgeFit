@@ -1,73 +1,41 @@
 # ForgeFit
 
-ForgeFit is a modern fitness brand landing page built for a premium gym experience. The project showcases a strong visual identity, responsive sections, and conversion-focused messaging designed to attract memberships and promote facilities.
+A responsive gym concept for Olongapo City, Philippines, built with React 19, Vite and plain CSS.
 
-**Live Demo:** https://forgefit-muscle-fitness-center.vercel.app/
+![ForgeFit desktop homepage](docs/desktop.jpg)
 
-## Overview
+[Mobile preview](docs/mobile.jpg) · [Existing live demo](https://forgefit-muscle-fitness-center.vercel.app/) (may show an earlier version)
 
-This project was designed as a premium single-page experience for a fitness center, combining a dark, high-contrast aesthetic with clean typography and polished motion cues. The layout highlights key brand messages around strength, coaching, and transformation while remaining easy to navigate across devices.
+## Design and implementation
 
-## Key Updates
+Visitors can tour the gym, compare six membership options in Philippine pesos and prepare a plan-specific inquiry. The desktop layout keeps plan prices aligned for comparison. On phones each offer stacks in reading order.
 
-- Refined hero messaging to better communicate the brand position and value proposition
-- Added a subtle dark grain/noise texture for a richer premium UI feel
-- Improved overall presentation with a more polished dark theme and stronger contrast
-- Added a scroll-to-top interaction that feels intentional and brand-consistent
-- Kept the design responsive and clean across desktop and mobile layouts
+The hero pairs the original ForgeFit photography with locally hosted Barlow Condensed and Inter. The manual gallery, keyboard-friendly navigation and native membership dialog support reduced motion and keyboard use.
 
-## Features
+## Run locally
 
-- Responsive single-page layout
-- Premium gym-focused branding and styling
-- Strong hero section with conversion-driven calls-to-action
-- About, memberships, facilities, and contact sections
-- Scroll-to-top button for smoother UX
-- Dark-mode luxury aesthetic with subtle texture overlays
+Use Node.js 22.13+ or a current LTS release and npm.
 
-## Tech Stack
-
-- React
-- Vite
-- Plain CSS
-- Vercel
-
-## Project Structure
-
-```bash
-forge-fit/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── Css/
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── vite.config.js
-├── README.md
-└── eslint.config.js
-```
-
-## Getting Started
-
-```bash
-# Install dependencies
-npm install
-
-# Run development server
+```sh
+npm ci
 npm run dev
-
-# Build for production
-npm run build
 ```
 
-## Notes
+## Verify
 
-This project is intentionally styled as a polished landing page concept for a fitness brand and is optimized for a sharp, high-contrast visual identity that feels modern and energetic.
+```sh
+npm run lint
+node --test inquiry.test.js
+npm run build
+npm run preview
+```
 
----
+Check the layout from 320px to widescreen. Open the mobile menu, navigate to each section, cycle the photos in both directions and open each plan. Check that Escape restores focus and invalid submissions stay in the form.
+
+## Portfolio scope
+
+Both inquiry forms prepare a draft in the visitor's email client. The visitor reviews and sends it. The site has no database, payment processing or server-side delivery. The destination is set in `src/components/inquiry.js`.
+
+Confirm contact details, operating hours, rates, branch names, gym statistics and image usage rights before commercial use.
 
 © Prince Mclein Gonzales
