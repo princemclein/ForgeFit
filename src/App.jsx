@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Arrow from "./components/Arrow";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -21,7 +22,7 @@ function App() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   return (
@@ -49,7 +50,7 @@ function App() {
           onClick={scrollToTop}
           aria-label="Scroll back to top"
         >
-          ↑
+          <Arrow />
         </button>
       )}
     </>
