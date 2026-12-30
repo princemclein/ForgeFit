@@ -1,46 +1,45 @@
+import { useState } from "react";
 import "../Css/Hero.css";
-import heroImg from "../assets/hero-img.jpg";
+import athlete from "../assets/hero-img.jpg";
+import strength from "../assets/facilities/strength.jpg";
+import gym from "../assets/about-img.jpg";
+import Arrow from "./Arrow";
 
-function Hero() {
+const photos = [
+  [athlete, "Athlete training with dumbbells"],
+  [strength, "Strength training floor"],
+  [gym, "Boxing bags and training ring"],
+];
+
+export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const [photo, description] = photos[index];
+  function changePhoto(step) {
+    setIndex((index + step + photos.length) % photos.length);
+  }
+
   return (
-    <section id="hero">
-      <div className="hero-bg" aria-hidden="true" />
-
-      <div className="hero-left">
-        <p className="hero-tag">Forge your future</p>
-        <h1>
-          Train hard.
-          <br />
-          Rise stronger.
-        </h1>
-        <p className="hero-subtxt">
-          Transform your routine with expert coaching, premium training spaces,
-          and a motivating community built to push your limits every day.
-        </p>
-        <div className="hero-buttons">
-          <button className="btn-primary">Join Now</button>
-          <button className="btn-secondary">View Facilities</button>
-        </div>
-
-        <div className="hero-stats" aria-label="ForgeFit key stats">
-          <span>500+ Members</span>
-          <span>15+ Trainers</span>
-          <span>24/7 Access</span>
+    <section id="hero" aria-label="ForgeFit gym">
+      <img className="hero-photo" key={photo} src={photo} alt={description} fetchPriority="high" />
+      <div className="hero-copy">
+        <h1>Train hard.<br /><em>Rise stronger.</em></h1>
+        <p>Expert coaching, premium equipment, and a community that pushes you further in Olongapo City.</p>
+        <div className="actions">
+          <a className="btn" href="#memberships">Join now <Arrow /></a>
+          <a className="btn outline" href="#facilities">View facilities</a>
         </div>
       </div>
-
-      <div className="hero-right">
-        <div className="hero-image-wrap">
-          <div className="hero-glow" aria-hidden="true" />
-          <img src={heroImg} alt="Athlete training at ForgeFit" />
-        </div>
-        <div className="scroll-cue" aria-label="Scroll to explore">
-          <span>Scroll</span>
-          <span className="scroll-arrow">↓</span>
+      <div className="hero-bottom">
+        <a href="#about" className="scroll" aria-label="Scroll to explore ForgeFit"><Arrow /> Scroll to explore</a>
+        <div className="gallery">
+          <span aria-live="polite" aria-atomic="true">
+            0{index + 1} <i style={{"--progress": (index + 1) / photos.length}} /> <b>0{photos.length}</b>
+            <span className="sr-only">{description}</span>
+          </span>
+          <button aria-label="Previous photo" onClick={() => changePhoto(-1)}><Arrow /></button>
+          <button aria-label="Next photo" onClick={() => changePhoto(1)}><Arrow /></button>
         </div>
       </div>
     </section>
   );
 }
-
-export default Hero;
